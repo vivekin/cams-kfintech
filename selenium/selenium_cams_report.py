@@ -43,7 +43,7 @@ def handle_cookie_and_popup(browser):
         logging.error(f"Error handling info pop-up : {e}")
 
 
-def download_WBR2_report(config, user[1]):
+def download_WBR2_report(config, pwd):
     # time.sleep(4)
     # customer_serv=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[2]")
     # browser.execute_script("arguments[0].click();", customer_serv)
@@ -87,10 +87,10 @@ def download_WBR2_report(config, user[1]):
         browser.execute_script("arguments[0].click();", next)
         time.sleep(2)
         pswd=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[12]/div[1]/mat-form-field/div/div[1]/div[3]/input")
-        pswd.send_keys(user[1])
+        pswd.send_keys(pwd)
         time.sleep(2)
         pswd_confirm=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[12]/div[2]/mat-form-field/div/div[1]/div[3]/input")
-        pswd_confirm.send_keys(user[1])
+        pswd_confirm.send_keys(pwd)
         time.sleep(2)
         submit=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[14]/div[2]/input[1]")
         browser.execute_script("arguments[0].click();", submit)
@@ -104,7 +104,7 @@ def download_WBR2_report(config, user[1]):
         return None
 
 
-def download_WBR9_report(config, user[1]):
+def download_WBR9_report(config, pwd):
     # time.sleep(2)
     # proprietary=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[4]")
     # browser.execute_script("arguments[0].click();", proprietary)
@@ -148,10 +148,10 @@ def download_WBR9_report(config, user[1]):
         browser.execute_script("arguments[0].click();", next)
         time.sleep(2)
         pswd=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[8]/div[1]/mat-form-field/div/div[1]/div[3]/input")
-        pswd.send_keys(user[1])
+        pswd.send_keys(pwd)
         time.sleep(2)
         pswd_confirm=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[8]/div[2]/mat-form-field/div/div[1]/div[3]/input")
-        pswd_confirm.send_keys(user[1])
+        pswd_confirm.send_keys(pwd)
         time.sleep(2)
         submit=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[10]/div[2]/input[1]")
         browser.execute_script("arguments[0].click();", submit)
@@ -165,7 +165,7 @@ def download_WBR9_report(config, user[1]):
         return None
 
 
-def download_WBR49_report(config, user[1]):
+def download_WBR49_report(config, pwd):
     # time.sleep(2)
     # #grow your business tab
     # grow=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[5]")
@@ -212,10 +212,10 @@ def download_WBR49_report(config, user[1]):
         browser.execute_script("arguments[0].click();", next)
         time.sleep(2)
         pswd=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[8]/div[1]/mat-form-field/div/div[1]/div[3]/input")
-        pswd.send_keys(user[1])
+        pswd.send_keys(pwd)
         time.sleep(2)
         pswd_confirm=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[8]/div[2]/mat-form-field/div/div[1]/div[3]/input")
-        pswd_confirm.send_keys(user[1])
+        pswd_confirm.send_keys(pwd)
         time.sleep(2)
         submit=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[10]/div[2]/input[1]")
         browser.execute_script("arguments[0].click();", submit)
@@ -229,7 +229,7 @@ def download_WBR49_report(config, user[1]):
         return None
 
 
-def download_WBR77_report(config, user[1]):
+def download_WBR77_report(config, pwd):
         # time.sleep(2)
         # #your earnings tab
         # earnings=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[3]")
@@ -305,10 +305,10 @@ def download_WBR77_report(config, user[1]):
             browser.execute_script("arguments[0].click();", next)
             time.sleep(2)
             pswd=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[8]/div[1]/mat-form-field/div/div[1]/div[3]/input")
-            pswd.send_keys(user[1])
+            pswd.send_keys(pwd)
             time.sleep(2)
             pswd_confirm=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[8]/div[2]/mat-form-field/div/div[1]/div[3]/input")
-            pswd_confirm.send_keys(user[1])
+            pswd_confirm.send_keys(pwd)
             time.sleep(2)
             submit=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/form/div/div/div[10]/div[2]/input[1]")
             browser.execute_script("arguments[0].click();", submit)

@@ -29,7 +29,7 @@ if browser_type not in ["chrome", "firefox"]:
     sys.exit(1)
 
 
-def download_MFSD201_report(config, user[2]):
+def download_MFSD201_report(config, pwd):
     wait_overlay()
     page = wait.until(EC.element_to_be_clickable((By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]")))
     logging.info(f"Current page: {page.text}")
@@ -86,10 +86,10 @@ def download_MFSD201_report(config, user[2]):
     excel_fmt.click()
     time.sleep(1)
     extraction_pass = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[3]/div[2]/div[2]/div/div[1]/div/div/div/input",)
-    extraction_pass.send_keys(user[2])
+    extraction_pass.send_keys(pwd)
     time.sleep(1)
     extraction_pass_confirm = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[3]/div[2]/div[2]/div/div[2]/div/div/div/input",)
-    extraction_pass_confirm.send_keys(user[2])
+    extraction_pass_confirm.send_keys(pwd)
     time.sleep(1)
     submit = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[4]/button[1]",)
     # submit.click()
@@ -107,7 +107,7 @@ def download_MFSD201_report(config, user[2]):
         return None
 
 
-def download_MFSD205_report(config, user[2]):
+def download_MFSD205_report(config, pwd):
     wait_overlay()
     page = browser.find_element(By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]",)
     logging.info(f"Current page: {page.text}")
@@ -157,10 +157,10 @@ def download_MFSD205_report(config, user[2]):
     
     time.sleep(1)
     extraction_pass = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[2]/div[2]/div[2]/div/div[1]/div/div/div/input",)
-    extraction_pass.send_keys(user[2])
+    extraction_pass.send_keys(pwd)
     time.sleep(1)
     extraction_pass_confirm = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[2]/div[2]/div[2]/div/div[2]/div/div/div/input",)
-    extraction_pass_confirm.send_keys(user[2])
+    extraction_pass_confirm.send_keys(pwd)
     time.sleep(1)
     
     funds_drpdwn = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[2]/div[1]/div[1]/div[1]/div/div",)
@@ -219,7 +219,7 @@ def download_MFSD205_report(config, user[2]):
         return None
 
 
-def download_MFSD211_report(config, user[2]):
+def download_MFSD211_report(config, pwd):
     wait_overlay()
     page = wait.until(EC.element_to_be_clickable((By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]")))
     logging.info(f"Current page: {page.text}")
@@ -273,10 +273,10 @@ def download_MFSD211_report(config, user[2]):
 
     time.sleep(1)
     extraction_pass = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[2]/div[2]/div/div[1]/div/div/div/input",)
-    extraction_pass.send_keys(user[2])
+    extraction_pass.send_keys(pwd)
     time.sleep(1)
     extraction_pass_confirm = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[2]/div[2]/div/div[2]/div/div/div/input",)
-    extraction_pass_confirm.send_keys(user[2])
+    extraction_pass_confirm.send_keys(pwd)
     time.sleep(1)
     submit = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[3]/div/button[1]",)
     submit.click()
@@ -294,7 +294,7 @@ def download_MFSD211_report(config, user[2]):
         return None
 
 
-def download_MFSD230_report(config, user[2]):
+def download_MFSD230_report(config, pwd):
     page = browser.find_element(By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]",)
     logging.info(f"Current page: {page.text}")
     # MFSD230 - SIP/STP Report 
@@ -345,10 +345,10 @@ def download_MFSD230_report(config, user[2]):
     excel_fmt.click()
     time.sleep(1)
     extraction_pass = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[2]/div/div[2]/div/div[1]/div/div/div/input",)
-    extraction_pass.send_keys(user[2])
+    extraction_pass.send_keys(pwd)
     time.sleep(1)
     extraction_pass_confirm = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[2]/div/div[2]/div/div[2]/div/div/div/input",)
-    extraction_pass_confirm.send_keys(user[2])
+    extraction_pass_confirm.send_keys(pwd)
     time.sleep(1)
     submit = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[3]/div/button[1]",)
     submit.click()
@@ -365,7 +365,7 @@ def download_MFSD230_report(config, user[2]):
         return None
 
 
-def download_MFSD262_report(config, user[2]):
+def download_MFSD262_report(config, pwd):
     page = browser.find_element(By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]",)
     logging.info(f"Current page: {page.text}")
     # MFSD262 - PAN Level KYC Report
@@ -411,10 +411,10 @@ def download_MFSD262_report(config, user[2]):
     excel_fmt.click()
     time.sleep(1)
     extraction_pass = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[2]/div/div[2]/div/div[1]/div/div/div/input",)
-    extraction_pass.send_keys(user[2])
+    extraction_pass.send_keys(pwd)
     time.sleep(1)
     extraction_pass_confirm = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[2]/div/div[2]/div/div[2]/div/div/div/input",)
-    extraction_pass_confirm.send_keys(user[2])
+    extraction_pass_confirm.send_keys(pwd)
     time.sleep(1)
     submit = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div/div/div[3]/div/button[1]",)
     submit.click()
