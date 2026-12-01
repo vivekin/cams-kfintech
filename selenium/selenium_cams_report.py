@@ -43,7 +43,7 @@ def handle_cookie_and_popup(browser):
         logging.error(f"Error handling info pop-up : {e}")
 
 
-def download_WBR2_report():
+def download_WBR2_report(config, user[1]):
     # time.sleep(4)
     # customer_serv=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[2]")
     # browser.execute_script("arguments[0].click();", customer_serv)
@@ -104,7 +104,7 @@ def download_WBR2_report():
         return None
 
 
-def download_WBR9_report():
+def download_WBR9_report(config, user[1]):
     # time.sleep(2)
     # proprietary=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[4]")
     # browser.execute_script("arguments[0].click();", proprietary)
@@ -165,7 +165,7 @@ def download_WBR9_report():
         return None
 
 
-def download_WBR49_report():
+def download_WBR49_report(config, user[1]):
     # time.sleep(2)
     # #grow your business tab
     # grow=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[5]")
@@ -229,7 +229,7 @@ def download_WBR49_report():
         return None
 
 
-def download_WBR77_report():
+def download_WBR77_report(config, user[1]):
         # time.sleep(2)
         # #your earnings tab
         # earnings=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[2]/div/mat-tab-group/mat-tab-header/div[2]/div/div/div[3]")
@@ -412,22 +412,22 @@ for user in userlist:
 
         match record_type:
             case "WBR2":
-                result=download_WBR2_report(page, config, user[1])
+                result=download_WBR2_report(config, user[1])
                 cf=re.search("is .* and at", result)
                 if cf:
                     status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
             case "WBR9":
-                result=download_WBR9_report(page, config, user[1])
+                result=download_WBR9_report(config, user[1])
                 cf=re.search("is .* and at", result)
                 if cf:
                     status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
             case "WBR49":
-                result=download_WBR49_report(page, config, user[1])
+                result=download_WBR49_report(config, user[1])
                 cf=re.search("is .* and at", result)
                 if cf:
                     status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
             case "WBR77":
-                result=download_WBR77_report(page, config, user[1])
+                result=download_WBR77_report(config, user[1])
                 cf=re.search("is .* and at", result)
                 if cf:
                     status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]

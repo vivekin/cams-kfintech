@@ -29,7 +29,7 @@ if browser_type not in ["chrome", "firefox"]:
     sys.exit(1)
 
 
-def download_MFSD201_report():
+def download_MFSD201_report(config, user[2]):
     wait_overlay()
     page = wait.until(EC.element_to_be_clickable((By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]")))
     logging.info(f"Current page: {page.text}")
@@ -107,7 +107,7 @@ def download_MFSD201_report():
         return None
 
 
-def download_MFSD205_report():
+def download_MFSD205_report(config, user[2]):
     wait_overlay()
     page = browser.find_element(By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]",)
     logging.info(f"Current page: {page.text}")
@@ -219,7 +219,7 @@ def download_MFSD205_report():
         return None
 
 
-def download_MFSD211_report():
+def download_MFSD211_report(config, user[2]):
     wait_overlay()
     page = wait.until(EC.element_to_be_clickable((By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]")))
     logging.info(f"Current page: {page.text}")
@@ -294,7 +294,7 @@ def download_MFSD211_report():
         return None
 
 
-def download_MFSD230_report():
+def download_MFSD230_report(config, user[2]):
     page = browser.find_element(By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]",)
     logging.info(f"Current page: {page.text}")
     # MFSD230 - SIP/STP Report 
@@ -365,7 +365,7 @@ def download_MFSD230_report():
         return None
 
 
-def download_MFSD262_report():
+def download_MFSD262_report(config, user[2]):
     page = browser.find_element(By.XPATH,"/html/body/div/div/div/div/div/ul/a[3]",)
     logging.info(f"Current page: {page.text}")
     # MFSD262 - PAN Level KYC Report
@@ -567,27 +567,27 @@ for user in userlist:
 
         match record_type:
             case "MFSD201":
-                result=download_MFSD201_report(page, config, user[2])
+                result=download_MFSD201_report(config, user[2])
                 kf=re.search(r"reference number (\w+)", result)
                 if kf:
                     status[user[0]]=kf.group(1)
             case "MFSD205":
-                result=download_MFSD205_report(page, config, user[2])
+                result=download_MFSD205_report(config, user[2])
                 kf=re.search(r"reference number (\w+)", result)
                 if kf:
                     status[user[0]]=kf.group(1)
             case "MFSD211":
-                result=download_MFSD211_report(page, config, user[2])
+                result=download_MFSD211_report(config, user[2])
                 kf=re.search(r"reference number (\w+)", result)
                 if kf:
                     status[user[0]]=kf.group(1)
             case "MFSD230":
-                result=download_MFSD230_report(page, config, user[2])
+                result=download_MFSD230_report(config, user[2])
                 kf=re.search(r"reference number (\w+)", result)
                 if kf:
                     status[user[0]]=kf.group(1)
             case "MFSD262":
-                result=download_MFSD262_report(page, config, user[2])
+                result=download_MFSD262_report(config, user[2])
                 kf=re.search(r"reference number (\w+)", result)
                 if kf:
                     status[user[0]]=kf.group(1)
