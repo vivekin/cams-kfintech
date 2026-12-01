@@ -36,7 +36,7 @@ logging.basicConfig(
 )
 
 start_time = time.perf_counter()
-logging.info(f"START - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - v.1")
+logging.info(f"START - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - v.13")
 
 today = date.today()
 logging.info(f"Today's date: {formatted_datetime}")

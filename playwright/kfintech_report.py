@@ -374,13 +374,13 @@ def main():
     datetime_object = datetime.now()
     formatted_datetime = datetime_object.strftime("%Y_%m_%dT%H_%M_%S")
     logging.basicConfig(
-        filename=f"kfintech_report_{record_type}_{formatted_datetime}.log",  # Specify the log file name
+        filename=f"kfintech_report_{record_type}_{browser_type}_{formatted_datetime}.log",  # Specify the log file name
         level=logging.INFO,  # Set the logging level to INFO
         format="%(asctime)s - %(levelname)s - %(message)s",  # Define the log message format
     )
     
     start_time = time.perf_counter()
-    logging.info(f"START - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - v1.0")
+    logging.info(f"START - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - v1.1")
     logging.info(f"Arguments - browser_type: {browser_type}, record_type: {record_type}")
     
     today = date.today()
