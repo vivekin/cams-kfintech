@@ -92,7 +92,7 @@ def download_MFSD201_report(config, pwd):
     extraction_pass_confirm.send_keys(pwd)
     time.sleep(1)
     submit = browser.find_element(By.XPATH,"/html/body/div/main/div/div[2]/div/div/form/div[4]/button[1]",)
-    # submit.click()
+    submit.click()
     wait_overlay()
     logging.info("Mailback request submitted")
     time.sleep(4)
@@ -516,6 +516,8 @@ for user in userlist:
             time.sleep(1)
             captcha_input = browser.find_element(By.XPATH,"/html/body/div/div[2]/div[1]/div[2]/div/form/div/div/div[3]/div[1]/div/input",)
             # captcha_input.send_keys(Keys.CONTROL + 'a', Keys.BACKSPACE)
+            if captcha_text== "" or captcha_text is None:
+                captcha_text='empty'
             captcha_input.send_keys(captcha_text)
             time.sleep(0.5)
             signin = browser.find_element(By.XPATH, "/html/body/div/div[2]/div[1]/div[2]/div/form/div/button")

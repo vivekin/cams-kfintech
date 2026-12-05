@@ -316,7 +316,7 @@ def download_WBR77_report(config, pwd):
             # element wait
             submit_response=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[3]/div/div/div[2]/p[1]")
             logging.info(f"Mailback request submit response: {submit_response.text}")
-            return submit_response.txt
+            return submit_response.text
         except Exception as e:
             logging.error(f"Error : {e}")
             return None
@@ -346,7 +346,7 @@ today = date.today()
 logging.info(f"Today's date: {formatted_datetime}")
 logging.info(f"[config.ini] start_date: {config['cams']['start_date']}")
 logging.info(f"[config.ini] end_date: {config['cams']['end_date']}")
-logging.info(f"[config.ini] end_date: {config['cams']['month_yr']}")
+logging.info(f"[config.ini] month_yr: {config['cams']['month_yr']}")
 status={}
 
 # Fetching cams user list
@@ -361,15 +361,23 @@ with open("cams_users.csv", newline="") as csvfile:
 
 user_count = len(userlist)
 # Process each user
+handlers = {
+    "WBR2": download_WBR2_report,
+    "WBR9": download_WBR9_report,
+    "WBR49": download_WBR49_report,
+    "WBR77": download_WBR77_report,
+}
 for user in userlist:
-    logging.info(f"Processing {userlist.index(user)+1} of {user_count} users ...")
-    print(f"Processing {userlist.index(user)+1} of {user_count} users ...")
-    # Creating an instance webdriver
-    browser = webdriver.Firefox() if browser_type=="firefox" else webdriver.Chrome()
-    browser.get("https://www.camsonline.com/Distributors/Service-Requests/Distributor-Mailback-Services/Request-Mailback")
-    wait = WebDriverWait(browser, 10)
-    time.sleep(5)
+    browser=None
     try:
+        logging.info(f"Processing {userlist.index(user)+1} of {user_count} users ...")
+        print(f"Processing {userlist.index(user)+1} of {user_count} users ...")
+        # Creating an instance webdriver
+        browser = webdriver.Firefox() if browser_type=="firefox" else webdriver.Chrome()
+        browser.get("https://www.camsonline.com/Distributors/Service-Requests/Distributor-Mailback-Services/Request-Mailback")
+        wait = WebDriverWait(browser, 10)
+        time.sleep(5)
+    
         logging.info(f"Processing user {user[0]} ...")
         logging.info("Closing pop-ups ...")
         handle_cookie_and_popup(browser=browser)
@@ -410,40 +418,27 @@ for user in userlist:
         webdriver.ActionChains(browser).send_keys(Keys.ESCAPE).perform()
         ################################
 
-        match record_type:
-            case "WBR2":
-                result=download_WBR2_report(config, user[1])
-                cf=re.search("is .* and at", result)
-                if cf:
-                    status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
-            case "WBR9":
-                result=download_WBR9_report(config, user[1])
-                cf=re.search("is .* and at", result)
-                if cf:
-                    status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
-            case "WBR49":
-                result=download_WBR49_report(config, user[1])
-                cf=re.search("is .* and at", result)
-                if cf:
-                    status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
-            case "WBR77":
-                result=download_WBR77_report(config, user[1])
-                cf=re.search("is .* and at", result)
-                if cf:
-                    status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
+        result = handlers[record_type](config, user[1])
+        if result:
+            cf=re.search("is .* and at", result)
+            if cf:
+                status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
 
         ################################
         logout=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[1]/div[2]/mat-icon")
         browser.execute_script("arguments[0].click();", logout)
         logging.info(f"Processed user {user[0]}.\n")
-        # closing the browser
-        browser.delete_all_cookies()
-        browser.close()
     except Exception as e:
         logging.error(f"Error processing user {user[0]}: {e}\n")
-        # closing the browser
-        browser.delete_all_cookies()
-        browser.close()
+    finally:
+        if browser is not None:
+            try:
+                # closing the browser
+                browser.delete_all_cookies()
+                # browser.close()
+                browser.quit()
+            except Exception:
+                logging.exception("Could not quit browser")
 
 logging.info(f"END - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 end_time = time.perf_counter()
