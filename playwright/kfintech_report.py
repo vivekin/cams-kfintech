@@ -387,6 +387,8 @@ def main():
     logging.info(f"Today's date: {formatted_datetime}")
     logging.info(f"[config.ini] start_date: {config['kfintech']['start_date']}")
     logging.info(f"[config.ini] end_date: {config['kfintech']['end_date']}")
+    logging.info(f"[config.ini] start_month: {config['kfintech']['start_month']}")
+    logging.info(f"[config.ini] end_month: {config['kfintech']['end_month']}")
     status={}
 
     # Fetching kfintech user list
@@ -399,6 +401,13 @@ def main():
             status[row[0]]='-'
     
     user_count = len(userlist)
+    handlers = {
+        "MFSD201": download_MFSD201_report,
+        "MFSD205": download_MFSD205_report,
+        "MFSD211": download_MFSD211_report,
+        "MFSD230": download_MFSD230_report,
+        "MFSD262": download_MFSD262_report,
+    }
     with sync_playwright() as p:
         browser = p.firefox.launch(headless=False) if browser_type=="firefox" else p.chromium.launch(headless=False)
         context = browser.new_context()
@@ -431,32 +440,11 @@ def main():
                 mailback.click()
 
                 page.wait_for_timeout(1000)
-                match record_type:
-                    case "MFSD201":
-                        result=download_MFSD201_report(page, config, user[2])
-                        kf=re.search(r"reference number (\w+)", result)
-                        if kf:
-                            status[user[0]]=kf.group(1)
-                    case "MFSD205":
-                        result=download_MFSD205_report(page, config, user[2])
-                        kf=re.search(r"reference number (\w+)", result)
-                        if kf:
-                            status[user[0]]=kf.group(1)
-                    case "MFSD211":
-                        result=download_MFSD211_report(page, config, user[2])
-                        kf=re.search(r"reference number (\w+)", result)
-                        if kf:
-                            status[user[0]]=kf.group(1)
-                    case "MFSD230":
-                        result=download_MFSD230_report(page, config, user[2])
-                        kf=re.search(r"reference number (\w+)", result)
-                        if kf:
-                            status[user[0]]=kf.group(1)
-                    case "MFSD262":
-                        result=download_MFSD262_report(page, config, user[2])
-                        kf=re.search(r"reference number (\w+)", result)
-                        if kf:
-                            status[user[0]]=kf.group(1)
+                result = handlers[record_type](page, config, user[2])
+                if result:
+                    kf=re.search(r"reference number (\w+)", result)
+                    if kf:
+                        status[user[0]]=kf.group(1)
                     
                 page.wait_for_timeout(2000)
                 logout(page)

@@ -316,6 +316,7 @@ def main():
     logging.info(f"Today's date: {formatted_datetime}")
     logging.info(f"[config.ini] start_date: {config['cams']['start_date']}")
     logging.info(f"[config.ini] end_date: {config['cams']['end_date']}")
+    logging.info(f"[config.ini] month_yr: {config['cams']['month_yr']}")
     status={}
 
     # Fetching cams user list
@@ -329,6 +330,12 @@ def main():
     # print(userlist)
     
     user_count = len(userlist)
+    handlers = {
+        "WBR2": download_WBR2_report,
+        "WBR9": download_WBR9_report,
+        "WBR49": download_WBR49_report,
+        "WBR77": download_WBR77_report,
+    }
     with sync_playwright() as p:
         browser = p.firefox.launch(headless=False) if browser_type=="firefox" else p.chromium.launch(headless=False)
         # Process each user
@@ -361,27 +368,11 @@ def main():
                 panel.wait_for(state="hidden", timeout=5000)
 
                 page.wait_for_timeout(3000)
-                match record_type:
-                    case "WBR2":
-                        result=download_WBR2_report(page, config, user[1])
-                        cf=re.search("is .* and at", result)
-                        if cf:
-                            status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
-                    case "WBR9":
-                        result=download_WBR9_report(page, config, user[1])
-                        cf=re.search("is .* and at", result)
-                        if cf:
-                            status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
-                    case "WBR49":
-                        result=download_WBR49_report(page, config, user[1])
-                        cf=re.search("is .* and at", result)
-                        if cf:
-                            status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
-                    case "WBR77":
-                        result=download_WBR77_report(page, config, user[1])
-                        cf=re.search("is .* and at", result)
-                        if cf:
-                            status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
+                result = handlers[record_type](page, config, user[1])
+                if result:
+                    cf=re.search("is .* and at", result)
+                    if cf:
+                        status[user[0]]=result[cf.span()[0]+3:cf.span()[1]-7]
 
                 # Click logout
                 page.click(LOGOUT_ICON)
