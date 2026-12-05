@@ -252,7 +252,7 @@ def download_WBR77_report(config, pwd):
             output_opn=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[2]/form/div/div/div[3]/div[1]/mat-form-field/div/div[1]/div[3]/mat-select/div/div[2]")
             browser.execute_script("arguments[0].click();", output_opn)
             time.sleep(2)
-            output=browser.find_element(By.XPATH, "//div[@role='listbox']//mat-option[5]")
+            output=browser.find_element(By.XPATH, "//div[@role='listbox']//mat-option[7]/span")
             browser.execute_script("arguments[0].click();", output)
             time.sleep(2)
             delivery_opn=browser.find_element(By.XPATH, "/html/body/app-root/div/app-reports/div/div[2]/div/div[3]/div[2]/div[2]/form/div/div/div[3]/div[2]/mat-form-field/div/div[1]/div[3]/mat-select/div/div[2]/div")
