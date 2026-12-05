@@ -360,13 +360,13 @@ with open("cams_users.csv", newline="") as csvfile:
 # print(userlist)
 
 user_count = len(userlist)
-# Process each user
 handlers = {
     "WBR2": download_WBR2_report,
     "WBR9": download_WBR9_report,
     "WBR49": download_WBR49_report,
     "WBR77": download_WBR77_report,
 }
+# Process each user
 for user in userlist:
     browser=None
     try:
@@ -435,10 +435,10 @@ for user in userlist:
             try:
                 # closing the browser
                 browser.delete_all_cookies()
-                # browser.close()
-                browser.quit()
+                browser.close()
+                # browser.quit()
             except Exception:
-                logging.exception("Could not quit browser")
+                logging.exception("Could not close browser")
 
 logging.info(f"END - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 end_time = time.perf_counter()

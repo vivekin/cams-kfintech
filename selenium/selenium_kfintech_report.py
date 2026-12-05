@@ -469,11 +469,19 @@ with open("kfintech_users.csv", newline="") as csvfile:
         status[row[0]]='-'
 # print(userlist)
 
+browser = None
 # Creating an instance webdriver
 browser = webdriver.Firefox() if browser_type=="firefox" else webdriver.Chrome()
 wait = WebDriverWait(browser, 10)
 
 user_count = len(userlist)
+handlers = {
+    "MFSD201": download_MFSD201_report,
+    "MFSD205": download_MFSD205_report,
+    "MFSD211": download_MFSD211_report,
+    "MFSD230": download_MFSD230_report,
+    "MFSD262": download_MFSD262_report,
+}
 # Process each user
 for user in userlist:
     logging.info(f"Processing {userlist.index(user)+1} of {user_count} users ...")
@@ -567,32 +575,11 @@ for user in userlist:
         time.sleep(2)
         ################################
 
-        match record_type:
-            case "MFSD201":
-                result=download_MFSD201_report(config, user[2])
-                kf=re.search(r"reference number (\w+)", result)
-                if kf:
-                    status[user[0]]=kf.group(1)
-            case "MFSD205":
-                result=download_MFSD205_report(config, user[2])
-                kf=re.search(r"reference number (\w+)", result)
-                if kf:
-                    status[user[0]]=kf.group(1)
-            case "MFSD211":
-                result=download_MFSD211_report(config, user[2])
-                kf=re.search(r"reference number (\w+)", result)
-                if kf:
-                    status[user[0]]=kf.group(1)
-            case "MFSD230":
-                result=download_MFSD230_report(config, user[2])
-                kf=re.search(r"reference number (\w+)", result)
-                if kf:
-                    status[user[0]]=kf.group(1)
-            case "MFSD262":
-                result=download_MFSD262_report(config, user[2])
-                kf=re.search(r"reference number (\w+)", result)
-                if kf:
-                    status[user[0]]=kf.group(1)
+        result = handlers[record_type](config, user[2])
+        if result:
+            kf=re.search(r"reference number (\w+)", result)
+            if kf:
+                status[user[0]]=kf.group(1)
 
         ################################
         user_drpdwn = browser.find_element(By.XPATH, "/html/body/div/div/header/div/div[3]/div[2]/div[3]")
@@ -607,8 +594,14 @@ for user in userlist:
     except Exception as e:
         logging.error(f"Error processing user {user[0]}: {e}\n")
 
-# closing the browser
-browser.close()
+if browser is not None:
+    try:
+        # closing the browser
+        browser.delete_all_cookies()
+        # browser.close()
+        browser.quit()
+    except Exception:
+        logging.exception("Could not close browser")
 logging.info(f"END - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 end_time = time.perf_counter()
 elapsed_time = end_time - start_time
