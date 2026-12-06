@@ -432,27 +432,25 @@ def download_MFSD262_report(config, pwd):
 
 def get_captcha_text() -> str:
     state = browser.execute_script("""
-        () => {
-            const canvas = document.querySelector("canvas");
-            const fiberKey = Object.keys(canvas).find(
-                k => k.startsWith("__reactFiber$")
-            );
-            let fiber = canvas[fiberKey];
-            while (fiber) {
-                let hook = fiber.memoizedState;
-                while (hook) {
-                    if (
-                        hook.queue &&
-                        hook.queue.lastRenderedState !== undefined
-                    ) {
-                        return hook.queue.lastRenderedState;
-                    }
-                    hook = hook.next;
+        const canvas = document.querySelector("canvas");
+        const fiberKey = Object.keys(canvas).find(
+            k => k.startsWith("__reactFiber$")
+        );
+        let fiber = canvas[fiberKey];
+        while (fiber) {
+            let hook = fiber.memoizedState;
+            while (hook) {
+                if (
+                    hook.queue &&
+                    hook.queue.lastRenderedState !== undefined
+                ) {
+                    return hook.queue.lastRenderedState;
                 }
-                fiber = fiber.return;
+                hook = hook.next;
             }
-            return null;
+            fiber = fiber.return;
         }
+        return null;
     """)
     return state
 
