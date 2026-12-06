@@ -430,8 +430,8 @@ def download_MFSD262_report(config, pwd):
         logging.error(f"Could not fetch Mailback request submit response: {e}")
         return None
 
-def get_captcha_text(page) -> str:
-    state = page.evaluate("""
+def get_captcha_text() -> str:
+    state = browser.execute_script("""
         () => {
             const canvas = document.querySelector("canvas");
             const fiberKey = Object.keys(canvas).find(
