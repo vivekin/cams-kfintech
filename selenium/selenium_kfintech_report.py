@@ -430,6 +430,36 @@ def download_MFSD262_report(config, pwd):
         logging.error(f"Could not fetch Mailback request submit response: {e}")
         return None
 
+def get_captcha_text() -> str:
+    state = browser.execute_script("""
+        const canvas = document.querySelector("canvas");
+    
+        const fiberKey = Object.keys(canvas).find(
+            k => k.startsWith("__reactFiber$")
+        );
+    
+        let fiber = canvas[fiberKey];
+    
+        while (fiber) {
+            let hook = fiber.memoizedState;
+    
+            while (hook) {
+                if (
+                    hook.queue &&
+                    hook.queue.lastRenderedState !== undefined
+                ) {
+                    return hook.queue.lastRenderedState;
+                }
+    
+                hook = hook.next;
+            }
+    
+            fiber = fiber.return;
+        }
+    
+        return null;
+    """)
+    return state
 
 print("Script running ...")
 
@@ -509,18 +539,19 @@ for user in userlist:
             userlogin_pass.send_keys(Keys.CONTROL + 'a', Keys.BACKSPACE)
             userlogin_pass.send_keys(user[1])
             time.sleep(1)
-            captcha_img = browser.find_element(By.XPATH, "/html/body/div/div[2]/div[1]/div[2]/div/form/div/div/div[3]/div[2]/div/div/canvas")
-            # Get the canvas image as a Base64 string via JavaScript
-            canvas_base64 = browser.execute_script("""
-                var canvas = arguments[0];
-                return canvas.toDataURL('image/png').substring(22);
-            """, captcha_img)
+            # captcha_img = browser.find_element(By.XPATH, "/html/body/div/div[2]/div[1]/div[2]/div/form/div/div/div[3]/div[2]/div/div/canvas")
+            # # Get the canvas image as a Base64 string via JavaScript
+            # canvas_base64 = browser.execute_script("""
+            #     var canvas = arguments[0];
+            #     return canvas.toDataURL('image/png').substring(22);
+            # """, captcha_img)
             
-            # Convert Base64 to image
-            canvas_png = base64.b64decode(canvas_base64)
-            image = Image.open(io.BytesIO(canvas_png))
-            image.save("temp_captcha.png")
-            captcha_text = solve_captcha("temp_captcha.png")
+            # # Convert Base64 to image
+            # canvas_png = base64.b64decode(canvas_base64)
+            # image = Image.open(io.BytesIO(canvas_png))
+            # image.save("temp_captcha.png")
+            # captcha_text = solve_captcha("temp_captcha.png")
+            captcha_text = get_captcha_text()
             time.sleep(1)
             captcha_input = browser.find_element(By.XPATH,"/html/body/div/div[2]/div[1]/div[2]/div/form/div/div/div[3]/div[1]/div/input",)
             # captcha_input.send_keys(Keys.CONTROL + 'a', Keys.BACKSPACE)

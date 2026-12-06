@@ -42,8 +42,41 @@ def close_popup_if_present(page):
         print("Popup banner closed")
     except PlaywrightTimeoutError:
         print("No popup banner")
- 
+
 def get_captcha_text(page) -> str:
+    state = page.evaluate("""
+        () => {
+            const canvas = document.querySelector("canvas");
+
+            const fiberKey = Object.keys(canvas).find(
+                k => k.startsWith("__reactFiber$")
+            );
+
+            let fiber = canvas[fiberKey];
+
+            while (fiber) {
+                let hook = fiber.memoizedState;
+
+                while (hook) {
+                    if (
+                        hook.queue &&
+                        hook.queue.lastRenderedState !== undefined
+                    ) {
+                        return hook.queue.lastRenderedState;
+                    }
+
+                    hook = hook.next;
+                }
+
+                fiber = fiber.return;
+            }
+
+            return null;
+        }
+    """)
+    return state
+
+def captcha_decode(page) -> str:
     canvas = page.locator("form canvas").first
     canvas.wait_for(state="visible")
 
