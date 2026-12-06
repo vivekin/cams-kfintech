@@ -1,0 +1,73 @@
+(() => {
+    const canvas = document.querySelector("canvas");
+
+    const fiberKey = Object.keys(canvas).find(k =>
+        k.startsWith("__reactFiber$")
+    );
+
+    let fiber = canvas[fiberKey];
+
+    while (fiber) {
+        console.log(fiber.type?.name, fiber.memoizedState);
+        fiber = fiber.return;
+    }
+})();
+
+
+
+Rt 
+Object { memoizedState: {…}, baseState: null, baseQueue: null, queue: null, next: {…} }
+​baseQueue: null​
+baseState: null
+​memoizedState: Object { current: canvas }
+​next: Object { memoizedState: "i6u7T", baseState: "i6u7T", baseQueue: null, … }
+​queue: null
+​<prototype>: Object { … }
+
+
+
+(() => {
+    const canvas = document.querySelector("canvas");
+    const fiberKey = Object.keys(canvas).find(k => k.startsWith("__reactFiber$"));
+
+    let fiber = canvas[fiberKey];
+
+    while (fiber) {
+        let hook = fiber.memoizedState;
+        const hooks = [];
+
+        while (hook) {
+            hooks.push(hook.memoizedState);
+            hook = hook.next;
+        }
+
+        if (hooks.length) {
+            console.log(fiber.type?.name || fiber.type, hooks);
+        }
+
+        fiber = fiber.return;
+    }
+})();
+
+
+Rt 
+Array(3) [ {…}, "i6u7T", {…} ]
+​0: Object { current: canvas }
+1: "i6u7T"
+2: Object { tag: 8, create: Rt(), destroy: undefined, … }
+length: 3
+<prototype>: Array []
+
+
+    ==============
+    
+1796546828452
+Rt
+props
+onChange:bound Af() {}
+hooks
+1 Ref:<canvas />
+2 State:"i6u7T"
+3 Effect:() => {}
+rendered by react-dom@18.3.1
+source LoginPage-D3rFEtUd.js:4

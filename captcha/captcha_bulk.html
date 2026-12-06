@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captcha Bulk Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+  label { display: block; margin: 12px 0 4px; }
+  input { padding: 6px; width: 120px; }
+  button { padding: 8px 16px; margin-top: 16px; cursor: pointer; }
+  progress { width: 100%; margin-top: 16px; }
+  #status { margin-top: 8px; color: #444; font-size: 14px; }
+  canvas { border: 1px solid #ccc; border-radius: 4px; margin-top: 16px; display: block; }
+</style>
+</head>
+<body>
+<h3>Captcha bulk generator</h3>
+
+<label>Number of images</label>
+<input id="count" type="number" value="30000" min="1" max="500000">
+
+<label>Zip size (only used if folder saving isn't supported)</label>
+<input id="chunk" type="number" value="10000" min="100">
+
+<button id="go">Generate</button>
+<progress id="bar" value="0" max="1"></progress>
+<div id="status">Idle. Chrome/Edge: you'll pick a folder and files are written directly. Other browsers: downloads as zip files.</div>
+<canvas id="cv"></canvas>
+
+<script>
+// ---- identical to original Ie() ----
+function Ie(d = 5) {
+  const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  return Array.from({ length: d }, () => c.charAt(Math.floor(Math.random() * c.length))).join("");
+}
+
+// ---- identical drawing logic to original j() ----
+function drawCaptcha(P, l) {
+  const n = P.getContext("2d"), b = 180, w = 50;
+  P.width = b; P.height = w;
+  n.fillStyle = "#f0f0f0"; n.fillRect(0, 0, b, w);
+  for (let f = 0; f < 100; f++) {
+    n.fillStyle = `rgba(0,0,0,${Math.random() * .3})`;
+    n.beginPath(); n.arc(Math.random() * b, Math.random() * w, 1, 0, 2 * Math.PI); n.fill();
+  }
+  for (let f = 0; f < l.length; f++) {
+    const u = l[f];
+    n.font = `${Math.floor(Math.random() * 10 + 24)}px Arial`;
+    n.fillStyle = `rgb(${Math.random() * 100},${Math.random() * 100},${Math.random() * 100})`;
+    n.save(); n.translate(30 * f + 15, 40); n.rotate((Math.random() - .5) * .5); n.fillText(u, 0, 0); n.restore();
+  }
+  for (let f = 0; f < 5; f++) {
+    n.strokeStyle = `rgba(0,0,0,${Math.random()})`;
+    n.beginPath(); n.moveTo(Math.random() * b, Math.random() * w); n.lineTo(Math.random() * b, Math.random() * w); n.stroke();
+  }
+}
+
+const $ = id => document.getElementById(id);
+const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+// Unique values; compared in lowercase so "Ab" and "aB" don't collide
+// on case-insensitive filesystems (Windows / macOS).
+function uniqueValues(count) {
+  const seen = new Set(), out = [];
+  while (out.length < count) {
+    const v = Ie();
+    const k = v.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(v); }
+  }
+  return out;
+}
+
+$("go").onclick = async () => {
+  const count = parseInt($("count").value, 10);
+  const chunk = parseInt($("chunk").value, 10);
+  const cv = $("cv");
+  const btn = $("go");
+  let dir = null;
+
+  if (window.showDirectoryPicker) {
+    try { dir = await window.showDirectoryPicker({ mode: "readwrite" }); }
+    catch (e) { $("status").textContent = "Folder selection cancelled."; return; }
+  }
+
+  btn.disabled = true;
+  const values = uniqueValues(count);
+  $("bar").max = count; $("bar").value = 0;
+
+  let zip = dir ? null : new JSZip();
+  let inZip = 0, zipNo = 1;
+
+  for (let i = 0; i < count; i++) {
+    const v = values[i];
+    drawCaptcha(cv, v);
+    const blob = await toBlob(cv);
+
+    if (dir) {
+      const fh = await dir.getFileHandle(v + ".png", { create: true });
+      const w = await fh.createWritable();
+      await w.write(blob);
+      await w.close();
+    } else {
+      zip.file(v + ".png", blob);
+      inZip++;
+      if (inZip >= chunk || i === count - 1) {
+        $("status").textContent = `Zipping part ${zipNo}...`;
+        const z = await zip.generateAsync({ type: "blob", compression: "STORE" });
+        download(z, `captchas_part${zipNo}.zip`);
+        zip = new JSZip(); inZip = 0; zipNo++;
+        await new Promise(r => setTimeout(r, 500));
+      }
+    }
+
+    if (i % 50 === 0) {
+      $("bar").value = i + 1;
+      $("status").textContent = `${i + 1} / ${count}  (last: ${v}.png)`;
+      await tick();
+    }
+  }
+
+  $("bar").value = count;
+  $("status").textContent = `Done: ${count} images.`;
+  btn.disabled = false;
+};
+</script>
+</body>
+</html>
