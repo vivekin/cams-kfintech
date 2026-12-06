@@ -430,34 +430,29 @@ def download_MFSD262_report(config, pwd):
         logging.error(f"Could not fetch Mailback request submit response: {e}")
         return None
 
-def get_captcha_text() -> str:
-    state = browser.execute_script("""
-        const canvas = document.querySelector("canvas");
-    
-        const fiberKey = Object.keys(canvas).find(
-            k => k.startsWith("__reactFiber$")
-        );
-    
-        let fiber = canvas[fiberKey];
-    
-        while (fiber) {
-            let hook = fiber.memoizedState;
-    
-            while (hook) {
-                if (
-                    hook.queue &&
-                    hook.queue.lastRenderedState !== undefined
-                ) {
-                    return hook.queue.lastRenderedState;
+def get_captcha_text(page) -> str:
+    state = page.evaluate("""
+        () => {
+            const canvas = document.querySelector("canvas");
+            const fiberKey = Object.keys(canvas).find(
+                k => k.startsWith("__reactFiber$")
+            );
+            let fiber = canvas[fiberKey];
+            while (fiber) {
+                let hook = fiber.memoizedState;
+                while (hook) {
+                    if (
+                        hook.queue &&
+                        hook.queue.lastRenderedState !== undefined
+                    ) {
+                        return hook.queue.lastRenderedState;
+                    }
+                    hook = hook.next;
                 }
-    
-                hook = hook.next;
+                fiber = fiber.return;
             }
-    
-            fiber = fiber.return;
+            return null;
         }
-    
-        return null;
     """)
     return state
 
