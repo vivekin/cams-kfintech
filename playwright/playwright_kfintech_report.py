@@ -47,16 +47,12 @@ def get_captcha_text(page) -> str:
     state = page.evaluate("""
         () => {
             const canvas = document.querySelector("canvas");
-
             const fiberKey = Object.keys(canvas).find(
                 k => k.startsWith("__reactFiber$")
             );
-
             let fiber = canvas[fiberKey];
-
             while (fiber) {
                 let hook = fiber.memoizedState;
-
                 while (hook) {
                     if (
                         hook.queue &&
@@ -64,13 +60,10 @@ def get_captcha_text(page) -> str:
                     ) {
                         return hook.queue.lastRenderedState;
                     }
-
                     hook = hook.next;
                 }
-
                 fiber = fiber.return;
             }
-
             return null;
         }
     """)
