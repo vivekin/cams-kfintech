@@ -303,7 +303,7 @@ def main():
     datetime_object = datetime.now()
     formatted_datetime = datetime_object.strftime("%Y_%m_%dT%H_%M_%S")
     logging.basicConfig(
-        filename=f"cams_report_{record_type}_{browser_type}_{formatted_datetime}.log",  # Specify the log file name
+        filename=f"playwright_cams_report_{record_type}_{browser_type}_{formatted_datetime}.log",  # Specify the log file name
         level=logging.INFO,  # Set the logging level to INFO
         format="%(asctime)s - %(levelname)s - %(message)s",  # Define the log message format
     )
