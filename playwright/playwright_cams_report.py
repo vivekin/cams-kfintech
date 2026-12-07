@@ -383,8 +383,8 @@ def main():
                 page.wait_for_timeout(3000)
             
                 logging.info(f"Processed user {user[0]}.\n")
-                print("Wait for 10 seconds")
-                page.wait_for_timeout(10000)
+                print("Wait for 15 seconds...")
+                page.wait_for_timeout(15000)
             except Exception as e:
                 logging.error(f"Error processing user {user[0]}: {e}")
             finally:
