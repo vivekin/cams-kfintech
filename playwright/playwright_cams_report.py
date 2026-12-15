@@ -238,7 +238,7 @@ def download_WBR77_report(page, config, extpass):
     panel = page.locator("div.mat-select-panel")
     panel.wait_for(state="visible")
     
-    panel.get_by_role("option", name="Excel With Headers", exact=True).click()
+    panel.get_by_role("option", name="CSV With Headers", exact=True).click()
     panel.wait_for(state="hidden", timeout=5000)
     
     delivery = page.locator('mat-select[formcontrolname="deliveryopt"]')
